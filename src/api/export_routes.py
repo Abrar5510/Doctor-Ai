@@ -4,8 +4,9 @@ Export functionality for diagnostic reports.
 Provides endpoints for exporting reports in various formats (PDF, JSON, CSV).
 """
 
-from fastapi import APIRouter, HTTPException, Depends, status, Response
-from fastapi.responses import StreamingResponse
+from fastapi import APIRouter, HTTPException, Depends, status
+from fastapi.encoders import jsonable_encoder
+from fastapi.responses import JSONResponse, StreamingResponse
 from typing import Optional
 from loguru import logger
 
@@ -112,9 +113,8 @@ async def export_json_report(
 
         filename = f"diagnostic_export_{patient_case.case_id}.json"
 
-        return Response(
-            content=export_data,
-            media_type="application/json",
+        return JSONResponse(
+            content=jsonable_encoder(export_data),
             headers={
                 "Content-Disposition": f"attachment; filename={filename}"
             }

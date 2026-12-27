@@ -5,7 +5,7 @@ Provides endpoints for viewing system data, metrics, and analytics
 
 from fastapi import APIRouter, HTTPException
 from typing import List, Dict, Any
-import pandas as pd
+import csv
 from pathlib import Path
 from datetime import datetime, timedelta
 import os
@@ -16,14 +16,24 @@ router = APIRouter()
 DEMO_DATA_DIR = Path(__file__).parent.parent.parent / "demo_data"
 
 
+def _convert(value: str) -> Any:
+    """Turn a CSV cell into int or float when it looks like one."""
+    for cast in (int, float):
+        try:
+            return cast(value)
+        except ValueError:
+            pass
+    return value
+
+
 def load_csv_data(filename: str) -> List[Dict[str, Any]]:
     """Load CSV data and return as list of dictionaries"""
     try:
         file_path = DEMO_DATA_DIR / filename
         if not file_path.exists():
             return []
-        df = pd.read_csv(file_path)
-        return df.to_dict(orient='records')
+        with file_path.open(newline="", encoding="utf-8") as handle:
+            return [{k: _convert(v) for k, v in row.items()} for row in csv.DictReader(handle)]
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Error loading {filename}: {str(e)}")
 

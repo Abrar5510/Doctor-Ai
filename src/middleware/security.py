@@ -76,6 +76,8 @@ class SecurityHeadersMiddleware(BaseHTTPMiddleware):
         )
 
         # Remove server information
-        response.headers.pop("Server", None)
+        # MutableHeaders has no pop(); calling it crashed every request
+        if "Server" in response.headers:
+            del response.headers["Server"]
 
         return response
