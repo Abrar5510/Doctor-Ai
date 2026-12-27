@@ -94,3 +94,4 @@ datasets/**/*.bin
 datasets/**/*.pkl
 datasets/**/*.h5
 datasets/**/*.hdf5
+qdrant_data/

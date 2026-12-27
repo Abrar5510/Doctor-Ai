@@ -1,20 +1,30 @@
-# Doctor-AI: Medical Diagnostic Support System
+# Doctor-AI: symptom-to-condition search prototype
 
-An AI-powered clinical decision support system that analyzes patient symptoms and suggests potential diagnoses using advanced vector similarity search and medical knowledge bases.
+A research prototype that takes patient symptoms and suggests possible conditions using vector similarity search.
+
+> **Not medical advice.** This is a prototype. It has not been clinically validated or assessed for any regulation, and must not be used to diagnose or treat anyone. In an emergency, contact local emergency services.
+
+## Status
+
+- The previously published hosted demo is offline.
+- The backend needs `SECRET_KEY`, `DATABASE_URL` and `OPENAI_API_KEY` (or OpenRouter) to start.
+- Some integration tests fail (stale password and status-code expectations).
+- The diagnosis form in the web UI does not send a login token, while `/api/v1/analyze` requires one, so analysis from the UI is rejected. Use `/docs` with a token.
+- The dashboard shows sample data from `demo_data/`, not real results, and needs no login.
+- `api/requirements.txt` (used for Vercel) has no `torch`/`transformers`, which the backend imports.
 
 ## Features
 
-- Analyzes patient symptoms to identify potential medical conditions
-- Provides differential diagnoses ranked by confidence
-- Detects rare diseases through HPO (Human Phenotype Ontology)
-- Flags life-threatening symptoms requiring immediate attention
-- Uses BioBERT/PubMedBERT for semantic symptom matching
-- Includes demo dashboard with analytics
+- Suggests possible conditions from symptoms, ranked by a similarity-based confidence score
+- Highlights red-flag symptoms
+- Uses PubMedBERT for semantic symptom matching
+- Demo dashboard with sample data
 
 ## Tech Stack
 
 - **Backend**: Python 3.9+, FastAPI, Qdrant vector database
 - **Frontend**: React 18, Vite
+- **Database**: SQLAlchemy (PostgreSQL) for users and case history
 - **ML/NLP**: BioBERT, PubMedBERT
 - **Deployment**: Docker
 
@@ -40,6 +50,7 @@ pip install -r requirements.txt
 # Start Docker services
 docker compose up -d
 
+# The setup commands below are untested. DATABASE_URL and SECRET_KEY must be set.
 # Initialize database
 python scripts/seed_data.py
 
@@ -91,10 +102,6 @@ docker compose up -d
 ## Architecture
 
 See **[ARCHITECTURE.md](./ARCHITECTURE.md)** for system architecture details.
-
-## Important Disclaimer
-
-⚠️ **This system is for research and educational purposes only**. It is designed to assist healthcare professionals, NOT to replace physician judgment or provide definitive diagnoses. All suggestions require human review and clinical validation.
 
 ## Additional Documentation
 

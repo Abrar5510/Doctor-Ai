@@ -77,7 +77,7 @@ app = FastAPI(
     - **Multi-tier Review System**: Confidence-based routing to appropriate care level
     - **Red Flag Detection**: Immediate alerts for life-threatening symptoms
     - **Explainable AI**: Complete transparency in diagnostic reasoning
-    - **HIPAA Compliant**: Full audit trail and data anonymization
+    - **Audit logging**: Request audit trail (not assessed for HIPAA compliance)
 
     ### Review Tiers
     - **Tier 1** (>85% confidence): Automated assessment
