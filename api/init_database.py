@@ -35,8 +35,13 @@ async def initialize_database():
     """
     Initialize database tables and create default admin user.
 
-    ⚠️ SECURITY WARNING: This endpoint should be removed after first use!
+    Disabled unless ADMIN_INIT_PASSWORD is set, which becomes the admin password.
+    This route is public, so unset the variable (or delete this file) after first use.
     """
+    admin_password = os.getenv("ADMIN_INIT_PASSWORD", "")
+    if len(admin_password) < 12:
+        raise HTTPException(status_code=404, detail="Not found")
+
     try:
         # Create tables
         logger.info("Creating database tables...")
@@ -61,7 +66,7 @@ async def initialize_database():
             admin = User(
                 username="admin",
                 email="admin@doctor-ai.local",
-                hashed_password=hash_password("ChangeMe123!@#"),
+                hashed_password=hash_password(admin_password),
                 full_name="System Administrator",
                 role=UserRole.ADMIN,
                 status=UserStatus.ACTIVE,
@@ -78,13 +83,9 @@ async def initialize_database():
                 content={
                     "status": "success",
                     "message": "Database initialized successfully!",
-                    "admin_credentials": {
-                        "username": "admin",
-                        "password": "ChangeMe123!@#",
-                        "warning": "⚠️ CHANGE THIS PASSWORD IMMEDIATELY!"
-                    },
+                    "admin_username": "admin",
                     "next_steps": [
-                        "1. Change the admin password immediately",
+                        "1. Unset ADMIN_INIT_PASSWORD",
                         "2. DELETE this api/init_database.py file",
                         "3. Redeploy your application"
                     ]
