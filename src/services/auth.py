@@ -190,7 +190,7 @@ class AuthService:
         jti = secrets.token_urlsafe(32)
 
         # Calculate expiration
-        expires_delta = timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES)
+        expires_delta = timedelta(minutes=settings.access_token_expire_minutes)
         expires_at = datetime.utcnow() + expires_delta
 
         # Create token payload
@@ -205,7 +205,7 @@ class AuthService:
         }
 
         # Encode token
-        token = jwt.encode(payload, settings.SECRET_KEY, algorithm=settings.ALGORITHM)
+        token = jwt.encode(payload, settings.secret_key, algorithm=settings.algorithm)
 
         # Create session record
         session = UserSession(
@@ -241,7 +241,7 @@ class AuthService:
         """
         try:
             payload = jwt.decode(
-                token, settings.SECRET_KEY, algorithms=[settings.ALGORITHM]
+                token, settings.secret_key, algorithms=[settings.algorithm]
             )
 
             # Check if session is still valid

@@ -9,7 +9,17 @@ import pytest
 from httpx import AsyncClient
 from fastapi import status
 
+from src.database import init_db
 from src.main import app
+
+# Meets the app's rules: 12+ characters, no sequences, no dictionary words
+VALID_PASSWORD = "Vq7!mZr2#Kx9wT"
+
+
+@pytest.fixture(scope="module", autouse=True)
+def database_tables():
+    """The app expects tables to exist already; a fresh test database has none."""
+    init_db()
 
 
 @pytest.fixture
@@ -26,7 +36,7 @@ async def auth_token(async_client):
     register_data = {
         "username": "test_physician",
         "email": "test@doctor-ai.com",
-        "password": "Test123!@#Strong",
+        "password": VALID_PASSWORD,
         "full_name": "Test Physician",
         "role": "physician"
     }
@@ -36,7 +46,7 @@ async def auth_token(async_client):
     # Login to get token
     login_data = {
         "username": "test_physician",
-        "password": "Test123!@#Strong"
+        "password": VALID_PASSWORD
     }
 
     response = await async_client.post("/api/v1/auth/login", json=login_data)
@@ -80,7 +90,7 @@ class TestAuthenticationEndpoints:
         user_data = {
             "username": "new_user_123",
             "email": "newuser123@doctor-ai.com",
-            "password": "SecurePass123!@#",
+            "password": VALID_PASSWORD,
             "full_name": "New User",
             "role": "physician"
         }
@@ -88,7 +98,7 @@ class TestAuthenticationEndpoints:
         response = await async_client.post("/api/v1/auth/register", json=user_data)
         assert response.status_code == status.HTTP_201_CREATED
 
-        data = response.json()
+        data = response.json()["user"]
         assert data["username"] == user_data["username"]
         assert data["email"] == user_data["email"]
         assert "id" in data
@@ -99,7 +109,7 @@ class TestAuthenticationEndpoints:
         user_data = {
             "username": "duplicate_user",
             "email": "duplicate@doctor-ai.com",
-            "password": "SecurePass123!@#",
+            "password": VALID_PASSWORD,
             "full_name": "Duplicate User",
             "role": "physician"
         }
@@ -119,7 +129,7 @@ class TestAuthenticationEndpoints:
         register_data = {
             "username": "login_test_user",
             "email": "logintest@doctor-ai.com",
-            "password": "LoginPass123!@#",
+            "password": VALID_PASSWORD,
             "full_name": "Login Test",
             "role": "physician"
         }
@@ -128,7 +138,7 @@ class TestAuthenticationEndpoints:
         # Login
         login_data = {
             "username": "login_test_user",
-            "password": "LoginPass123!@#"
+            "password": VALID_PASSWORD
         }
 
         response = await async_client.post("/api/v1/auth/login", json=login_data)
@@ -165,18 +175,18 @@ class TestDiagnosticEndpoints:
             "chief_complaint": "Severe headache and sensitivity to light",
             "symptoms": [
                 {
-                    "name": "headache",
+                    "description": "headache",
                     "severity": "severe",
                     "duration_days": 2,
                     "location": "frontal"
                 },
                 {
-                    "name": "photophobia",
+                    "description": "photophobia",
                     "severity": "moderate",
                     "duration_days": 2
                 },
                 {
-                    "name": "nausea",
+                    "description": "nausea",
                     "severity": "mild",
                     "duration_days": 1
                 }
@@ -213,7 +223,8 @@ class TestDiagnosticEndpoints:
         }
 
         response = await async_client.post("/api/v1/analyze", json=case_data)
-        assert response.status_code == status.HTTP_401_UNAUTHORIZED
+        # HTTPBearer answers 403 for a missing header in the pinned FastAPI, 401 in newer ones
+        assert response.status_code in (status.HTTP_401_UNAUTHORIZED, status.HTTP_403_FORBIDDEN)
 
     @pytest.mark.asyncio
     async def test_enhanced_analysis(self, async_client, auth_token):
@@ -227,12 +238,12 @@ class TestDiagnosticEndpoints:
             "chief_complaint": "Persistent cough and fever",
             "symptoms": [
                 {
-                    "name": "cough",
+                    "description": "cough",
                     "severity": "moderate",
                     "duration_days": 7
                 },
                 {
-                    "name": "fever",
+                    "description": "fever",
                     "severity": "moderate",
                     "duration_days": 5,
                     "onset_date": "2024-01-10"

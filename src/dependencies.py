@@ -14,6 +14,7 @@ from .services.ai_assistant import AIReasoningAssistant
 from .utils.audit import AuditLogger
 from .config import get_settings
 from .database import get_db, SessionLocal
+from fastapi import HTTPException
 from sqlalchemy.orm import Session
 from loguru import logger
 
@@ -96,7 +97,11 @@ def get_ai_assistant() -> AIReasoningAssistant:
     FastAPI dependency for AI assistant.
     Returns the singleton instance managed by ServiceContainer.
     """
-    return ServiceContainer.get_ai_assistant()
+    try:
+        return ServiceContainer.get_ai_assistant()
+    except ValueError as exc:  # raised when no LLM key is configured
+        logger.warning(f"AI assistant unavailable: {exc}")
+        raise HTTPException(status_code=503, detail="AI assistant is not configured") from exc
 
 
 def get_audit_logger() -> AuditLogger:
