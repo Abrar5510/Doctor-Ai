@@ -8,7 +8,7 @@ A research prototype that takes patient symptoms and suggests possible condition
 
 - The previously published hosted demo is offline.
 - The backend needs `SECRET_KEY`, `DATABASE_URL` and `OPENAI_API_KEY` (or OpenRouter) to start.
-- Some integration tests fail (stale password and status-code expectations).
+- Registration is open to anyone, and accounts can use the configured LLM key. Restrict it before hosting this publicly.
 - The diagnosis form in the web UI does not send a login token, while `/api/v1/analyze` requires one, so analysis from the UI is rejected. Use `/docs` with a token.
 - The dashboard shows sample data from `demo_data/`, not real results, and needs no login.
 - `api/requirements.txt` (used for Vercel) has no `torch`/`transformers`, which the backend imports.
