@@ -12,7 +12,7 @@ All datasets are selected to be within GitHub's file size limits.
 import sys
 from pathlib import Path
 import argparse
-from typing import List, Dict
+from typing import Dict, List, Optional
 
 # Add parent directory to path for imports
 sys.path.append(str(Path(__file__).parent.parent.parent))

@@ -9,7 +9,6 @@ function Dashboard() {
   const [metrics, setMetrics] = useState(null)
   const [cases, setCases] = useState([])
   const [conditionAnalytics, setConditionAnalytics] = useState(null)
-  const [timeline, setTimeline] = useState(null)
   const [demographics, setDemographics] = useState(null)
   const [loading, setLoading] = useState(true)
   const [selectedTab, setSelectedTab] = useState('overview')
@@ -21,12 +20,11 @@ function Dashboard() {
   const fetchDashboardData = async () => {
     try {
       setLoading(true)
-      const [overviewRes, metricsRes, casesRes, conditionsRes, timelineRes, demoRes] = await Promise.all([
+      const [overviewRes, metricsRes, casesRes, conditionsRes, demoRes] = await Promise.all([
         axios.get(`${API_URL}/api/v1/dashboard/overview`),
         axios.get(`${API_URL}/api/v1/dashboard/metrics?days=14`),
         axios.get(`${API_URL}/api/v1/dashboard/cases?limit=10`),
         axios.get(`${API_URL}/api/v1/dashboard/analytics/conditions`),
-        axios.get(`${API_URL}/api/v1/dashboard/analytics/timeline`),
         axios.get(`${API_URL}/api/v1/dashboard/analytics/demographics`)
       ])
 
@@ -34,7 +32,6 @@ function Dashboard() {
       setMetrics(metricsRes.data)
       setCases(casesRes.data.cases)
       setConditionAnalytics(conditionsRes.data)
-      setTimeline(timelineRes.data)
       setDemographics(demoRes.data)
     } catch (error) {
       console.error('Error fetching dashboard data:', error)
