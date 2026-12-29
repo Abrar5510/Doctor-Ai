@@ -1,5 +1,7 @@
 # Doctor-AI: symptom-to-condition search prototype
 
+![The Doctor AI home page with a sample case](docs/site.jpg)
+
 A research prototype that takes patient symptoms and suggests possible conditions using vector similarity search.
 
 > **Not medical advice.** This is a prototype. It has not been clinically validated or assessed for any regulation, and must not be used to diagnose or treat anyone. In an emergency, contact local emergency services.

@@ -1,6 +1,6 @@
 # Doctor AI Frontend
 
-React-based frontend for the Doctor AI medical diagnosis assistant.
+React frontend for the Doctor AI symptom search prototype.
 
 ## Tech Stack
 
@@ -28,19 +28,7 @@ npm run build
 
 ## Project Structure
 
-```
-frontend/
-├── src/
-│   ├── components/       # React components
-│   ├── pages/           # Page components
-│   ├── services/        # API services
-│   └── styles/          # CSS files
-├── public/              # Static assets
-└── vite.config.js       # Vite configuration
-```
-
-## Available Scripts
-
-- `npm run dev` - Start development server
-- `npm run build` - Build for production
-- `npm run preview` - Preview production build
+- `src/App.jsx`: routes for `/`, `/diagnose` and `/dashboard`
+- `src/components/`: one file per page or shared piece
+- `src/services/api.js`: the API client
+- `src/styles/index.css`: all styles, with light and dark colours at the top

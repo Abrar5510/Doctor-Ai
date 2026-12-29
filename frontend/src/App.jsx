@@ -5,45 +5,37 @@ import LandingPage from './components/LandingPage'
 import Dashboard from './components/Dashboard'
 import DiagnosisForm from './components/DiagnosisForm'
 import ResultsDisplay from './components/ResultsDisplay'
-import './styles/App.css'
 
-function App() {
-  const [diagnosisResults, setDiagnosisResults] = useState(null)
+function DiagnosePage() {
+  const [results, setResults] = useState(null)
   const [loading, setLoading] = useState(false)
 
   return (
-    <Router>
-      <div className="app">
-        <Routes>
-          <Route path="/" element={<LandingPage />} />
-          <Route path="/dashboard" element={<Dashboard />} />
-          <Route
-            path="/diagnose"
-            element={
-              <>
-                <Header />
-                <main className="main-content">
-                  <div className="container">
-                    <DiagnosisForm
-                      setResults={setDiagnosisResults}
-                      setLoading={setLoading}
-                    />
-                    {loading && (
-                      <div className="loading">
-                        <div className="spinner"></div>
-                        <p>Analyzing symptoms...</p>
-                      </div>
-                    )}
-                    {diagnosisResults && !loading && (
-                      <ResultsDisplay results={diagnosisResults} />
-                    )}
-                  </div>
-                </main>
-              </>
-            }
-          />
-        </Routes>
+    <main className="wrap page">
+      <DiagnosisForm setResults={setResults} setLoading={setLoading} loading={loading} />
+      <div aria-live="polite">
+        {loading && <p className="results">Comparing symptoms with the sample conditions...</p>}
+        {results && !loading && <ResultsDisplay results={results} />}
       </div>
+    </main>
+  )
+}
+
+function App() {
+  return (
+    <Router>
+      <Header />
+      <Routes>
+        <Route path="/" element={<LandingPage />} />
+        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/diagnose" element={<DiagnosePage />} />
+      </Routes>
+      <footer className="site-footer">
+        <p className="wrap">
+          Research prototype. Not medical advice, not clinically validated, and not for diagnosing or treating anyone.
+          In an emergency, contact your local emergency services.
+        </p>
+      </footer>
     </Router>
   )
 }
