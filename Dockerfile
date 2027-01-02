@@ -2,7 +2,7 @@
 # This builds both frontend and backend in a single optimized image
 
 # Stage 1: Build Frontend
-FROM node:18-slim AS frontend-builder
+FROM node:22-slim AS frontend-builder
 
 WORKDIR /frontend
 
