@@ -91,7 +91,7 @@ EMBEDDING_MODEL=microsoft/BiomedNLP-PubMedBERT-base-uncased-abstract-fulltext
 
 ## Deployment
 
-See **[DEPLOYMENT.md](./DEPLOYMENT.md)** for detailed deployment instructions including:
+See **[DEPLOYMENT.md](docs/DEPLOYMENT.md)** for detailed deployment instructions including:
 - Docker deployment
 - Cloud deployment (Vercel, Railway, etc.)
 - Environment configuration
@@ -103,13 +103,13 @@ docker compose up -d
 
 ## Architecture
 
-See **[ARCHITECTURE.md](./ARCHITECTURE.md)** for system architecture details.
+See **[ARCHITECTURE.md](docs/ARCHITECTURE.md)** for system architecture details.
 
 ## Additional Documentation
 
-- **Setup Guide**: [SETUP.md](./SETUP.md) - Troubleshooting and common issues
-- **Deployment Guide**: [DEPLOYMENT.md](./DEPLOYMENT.md) - Deployment options
-- **Architecture**: [ARCHITECTURE.md](./ARCHITECTURE.md) - System architecture
+- **Setup Guide**: [SETUP.md](docs/SETUP.md) - Troubleshooting and common issues
+- **Deployment Guide**: [DEPLOYMENT.md](docs/DEPLOYMENT.md) - Deployment options
+- **Architecture**: [ARCHITECTURE.md](docs/ARCHITECTURE.md) - System architecture
 
 ## License
 

@@ -152,7 +152,7 @@ doctor-ai/
 
 ## Deployment
 
-See [DEPLOYMENT.md](./DEPLOYMENT.md) for deployment instructions.
+See [DEPLOYMENT.md](DEPLOYMENT.md) for deployment instructions.
 
 ---
 

@@ -3,6 +3,8 @@
 Script to create a professional PowerPoint presentation for Doctor-AI project
 """
 
+from pathlib import Path
+
 from pptx import Presentation
 from pptx.util import Inches, Pt
 from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
@@ -390,7 +392,7 @@ def create_doctor_ai_presentation():
     footer_p5.alignment = PP_ALIGN.CENTER
 
     # Save presentation
-    output_file = "Doctor-AI_Presentation.pptx"
+    output_file = str(Path(__file__).with_name("Doctor-AI_Presentation.pptx"))
     prs.save(output_file)
     print(f"✓ Presentation created successfully: {output_file}")
     print(f"✓ Total slides: {len(prs.slides)}")

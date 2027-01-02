@@ -29,7 +29,7 @@ def test_connection(host: str = "localhost", port: int = 6333, api_key: Optional
         # Try to get collections
         collections = client.get_collections()
 
-        print(f"✅ Successfully connected to Qdrant!")
+        print("✅ Successfully connected to Qdrant!")
         print(f"   Host: {host}:{port}")
         print(f"   Collections found: {len(collections.collections)}")
 
@@ -41,13 +41,13 @@ def test_connection(host: str = "localhost", port: int = 6333, api_key: Optional
         return True
 
     except Exception as e:
-        print(f"❌ Failed to connect to Qdrant")
+        print("❌ Failed to connect to Qdrant")
         print(f"   Error: {str(e)}")
-        print(f"\n   Troubleshooting:")
-        print(f"   1. Make sure Qdrant is running")
-        print(f"   2. Check if the host and port are correct")
-        print(f"   3. If using Docker: docker-compose up -d qdrant")
-        print(f"   4. See QDRANT_SETUP.md for more options")
+        print("\n   Troubleshooting:")
+        print("   1. Make sure Qdrant is running")
+        print("   2. Check if the host and port are correct")
+        print("   3. If using Docker: docker-compose up -d qdrant")
+        print("   4. See docs/SETUP.md for more options")
         return False
 
 def test_create_collection(host: str = "localhost", port: int = 6333, api_key: Optional[str] = None) -> bool:
@@ -64,7 +64,7 @@ def test_create_collection(host: str = "localhost", port: int = 6333, api_key: O
         exists = any(col.name == test_collection for col in collections.collections)
 
         if exists:
-            print(f"   Deleting existing test collection...")
+            print("   Deleting existing test collection...")
             client.delete_collection(test_collection)
 
         # Create test collection
@@ -73,16 +73,16 @@ def test_create_collection(host: str = "localhost", port: int = 6333, api_key: O
             vectors_config=VectorParams(size=128, distance=Distance.COSINE)
         )
 
-        print(f"✅ Successfully created test collection!")
+        print("✅ Successfully created test collection!")
 
         # Clean up
         client.delete_collection(test_collection)
-        print(f"   Test collection cleaned up")
+        print("   Test collection cleaned up")
 
         return True
 
     except Exception as e:
-        print(f"❌ Failed to create collection")
+        print("❌ Failed to create collection")
         print(f"   Error: {str(e)}")
         return False
 
@@ -112,12 +112,12 @@ def test_medical_conditions_collection(
 
         else:
             print(f"⚠️  '{collection_name}' collection not found")
-            print(f"   Run: python scripts/seed_data.py")
+            print("   Run: python scripts/seed_data.py")
 
         return exists
 
     except Exception as e:
-        print(f"❌ Error checking collection")
+        print("❌ Error checking collection")
         print(f"   Error: {str(e)}")
         return False
 
@@ -185,7 +185,7 @@ def main():
         sys.exit(0)
     else:
         print()
-        print("⚠️  Some tests failed. Please check QDRANT_SETUP.md for help.")
+        print("⚠️  Some tests failed. Please check docs/SETUP.md for help.")
         sys.exit(1)
 
 if __name__ == "__main__":

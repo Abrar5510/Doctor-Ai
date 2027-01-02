@@ -77,7 +77,7 @@ test_*.py
 # Scripts
 scripts/
 Makefile
-fix-docker-credentials.sh
+scripts/fix-docker-credentials.sh
 
 # Frontend config files
 vercel-frontend.json

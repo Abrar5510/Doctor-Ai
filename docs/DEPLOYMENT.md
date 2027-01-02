@@ -13,7 +13,7 @@ This guide covers deploying Doctor-AI in different environments.
 
 ## Local Development
 
-See [SETUP.md](./SETUP.md) for local development setup.
+See [SETUP.md](SETUP.md) for local development setup.
 
 ## Docker Deployment
 
@@ -295,9 +295,9 @@ docker compose exec -T postgres psql -U user dbname < backup.sql
 
 ## Additional Resources
 
-- **Setup Guide**: [SETUP.md](./SETUP.md)
-- **Architecture**: [ARCHITECTURE.md](./ARCHITECTURE.md)
-- **Main README**: [README.md](./README.md)
+- **Setup Guide**: [SETUP.md](SETUP.md)
+- **Architecture**: [ARCHITECTURE.md](ARCHITECTURE.md)
+- **Main README**: [README.md](../README.md)
 
 ---
 

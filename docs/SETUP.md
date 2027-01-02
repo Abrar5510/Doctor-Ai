@@ -45,7 +45,7 @@ If you get `error getting credentials - err: exit status 1`:
 
 ```bash
 # Quick fix
-./fix-docker-credentials.sh
+./scripts/fix-docker-credentials.sh
 
 # Or manually
 mkdir -p ~/.docker
