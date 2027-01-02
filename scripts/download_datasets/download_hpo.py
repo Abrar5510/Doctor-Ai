@@ -203,7 +203,7 @@ def download_hpo(output_dir: Optional[str] = None, include_optional: bool = Fals
         print(f"\n📁 Files saved to: {output_dir}")
         print("\n🔍 Next steps:")
         print("   1. Review the downloaded files")
-        print("   2. Run: python scripts/process_datasets/index_hpo.py")
+        print("   2. Run: python scripts/process_datasets/filter_hpo.py")
         print("   3. Integrate with Qdrant vector store")
         return True
     else:

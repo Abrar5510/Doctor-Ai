@@ -1,6 +1,11 @@
 # Medical Dataset Processing Scripts
 
-This directory contains scripts to filter, process, and index medical datasets for the Doctor-Ai diagnostic system.
+This directory contains scripts to filter and merge medical datasets for the Doctor-Ai diagnostic system.
+
+> **Step 4, indexing, does not work yet.** `index_in_qdrant.py` was written for functions the services never had
+> (`VectorStore`, `generate_embedding`, `upsert_points`), so it only loads the file and checks it. A working version also needs
+> a prevalence figure for every disease, which these datasets do not include. Use `--skip-index`, and load
+> conditions with `scripts/seed_data.py`.
 
 ## Overview
 
@@ -13,10 +18,7 @@ The processing pipeline filters large medical datasets to extract only data rele
 Run the complete pipeline:
 
 ```bash
-# Full pipeline (filter, merge, index)
-python scripts/process_datasets/process_all.py
-
-# Skip Qdrant indexing
+# Filter and merge
 python scripts/process_datasets/process_all.py --skip-index
 ```
 
@@ -32,7 +34,7 @@ python scripts/process_datasets/filter_icd10.py
 # 3. Merge all datasets
 python scripts/process_datasets/merge_all_datasets.py
 
-# 4. Index in Qdrant
+# 4. Check the merged file (indexing does not work yet, see above)
 python scripts/process_datasets/index_in_qdrant.py
 ```
 
@@ -195,9 +197,9 @@ New diseases added: 2,500
 
 ### 4. `index_in_qdrant.py` - Index in Qdrant
 
-Generates vector embeddings and indexes diseases in Qdrant.
+**Does not index yet** (see the note at the top). The design was:
 
-**What it does**:
+**What it should do**:
 - Loads unified disease dataset
 - Generates BioBERT/PubMedBERT embeddings
 - Indexes in Qdrant vector database

@@ -46,9 +46,8 @@ python scripts/download_datasets/download_icd10.py
 ## Processing Datasets
 
 ```bash
-# Index datasets in Qdrant
-python scripts/process_datasets/index_hpo.py
-python scripts/process_datasets/index_icd10.py
+# Filter and merge the downloads (indexing them does not work yet)
+python scripts/process_datasets/process_all.py --skip-index
 
 # Seed database
 python scripts/seed_data.py

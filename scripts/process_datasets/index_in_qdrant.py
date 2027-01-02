@@ -1,6 +1,9 @@
 """
 Index filtered medical datasets into Qdrant vector database.
 
+NOT WORKING YET: the services have no VectorStore, generate_embedding or upsert_points, so this
+only loads and checks the unified dataset. See README.md in this folder.
+
 This script reads the unified disease dataset and creates vector embeddings
 using BioBERT/PubMedBERT, then indexes them in Qdrant for similarity search.
 """

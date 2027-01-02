@@ -188,10 +188,9 @@ After downloading datasets:
    ls -lh datasets/samples/
    ```
 
-2. **Process and index:**
+2. **Filter and merge** (indexing does not work yet):
    ```bash
-   python scripts/process_datasets/index_hpo.py
-   python scripts/process_datasets/index_icd10.py
+   python scripts/process_datasets/process_all.py --skip-index
    ```
 
 3. **Update vector store:**
