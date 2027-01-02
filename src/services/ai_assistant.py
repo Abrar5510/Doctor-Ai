@@ -19,7 +19,6 @@ from ..models.schemas import (
     PatientCase,
     DiagnosticResult,
     DifferentialDiagnosis,
-    ReviewTier,
 )
 from ..config import get_settings
 
@@ -38,22 +37,31 @@ class AIReasoningAssistant:
     Provides natural language explanations and interactive capabilities
     """
 
-    def __init__(self, api_key: Optional[str] = None, use_local: bool = False):
+    def __init__(
+        self,
+        api_key: Optional[str] = None,
+        use_local: bool = False,
+        openrouter_key: Optional[str] = None,
+    ):
         """
         Initialize the AI reasoning assistant
 
         Args:
-            api_key: OpenAI or OpenRouter API key (if using cloud LLM)
+            api_key: OpenAI API key (if using cloud LLM)
             use_local: Use local LLM (Ollama) instead of cloud API
+            openrouter_key: The caller's own OpenRouter key. Only ever sent to OpenRouter.
         """
         self.settings = get_settings()
         self.use_local = use_local
 
         if not use_local and OPENAI_AVAILABLE:
             # Check if using OpenRouter
-            if self.settings.use_openrouter and self.settings.openrouter_api_key:
+            server_openrouter_key = (
+                self.settings.openrouter_api_key if self.settings.use_openrouter else None
+            )
+            if openrouter_key or server_openrouter_key:
                 self.client = AsyncOpenAI(
-                    api_key=self.settings.openrouter_api_key,
+                    api_key=openrouter_key or server_openrouter_key,
                     base_url="https://openrouter.ai/api/v1"
                 )
                 self.model = self.settings.openrouter_model

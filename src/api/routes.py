@@ -2,8 +2,8 @@
 Enhanced API routes with AI reasoning assistant
 """
 
-from fastapi import APIRouter, HTTPException, Depends, status, Query, Header
-from typing import List, Optional
+from fastapi import APIRouter, HTTPException, Depends, status, Header
+from typing import Optional
 from loguru import logger
 
 from ..models.schemas import (
@@ -70,11 +70,9 @@ async def analyze_patient_case(
                 logger.info("API key provided, standardizing symptoms to medical terminology")
 
                 # Initialize AI assistant with user-provided key
-                if x_openrouter_key:
-                    from openai import AsyncOpenAI
-                    ai_for_standardization = AIReasoningAssistant(api_key=x_openrouter_key, use_local=False)
-                elif x_openai_key:
-                    ai_for_standardization = AIReasoningAssistant(api_key=x_openai_key, use_local=False)
+                ai_for_standardization = AIReasoningAssistant(
+                    api_key=x_openai_key, openrouter_key=x_openrouter_key
+                )
 
                 # Prepare patient context for standardization
                 patient_context = {
@@ -117,15 +115,7 @@ async def analyze_patient_case(
                 logger.info("API key provided, enabling AI-enhanced analysis")
 
                 # Initialize AI assistant with user-provided key
-                if x_openrouter_key:
-                    from openai import AsyncOpenAI
-                    ai_client = AsyncOpenAI(
-                        api_key=x_openrouter_key,
-                        base_url="https://openrouter.ai/api/v1"
-                    )
-                    ai = AIReasoningAssistant(api_key=x_openrouter_key, use_local=False)
-                elif x_openai_key:
-                    ai = AIReasoningAssistant(api_key=x_openai_key, use_local=False)
+                ai = AIReasoningAssistant(api_key=x_openai_key, openrouter_key=x_openrouter_key)
 
                 # Generate AI explanation
                 explanation = await ai.generate_detailed_explanation(patient_case, result)
@@ -440,7 +430,7 @@ async def health_check(
     try:
         # Check vector database connectivity
         try:
-            stats = service.vector_store.get_collection_stats()
+            service.vector_store.get_collection_stats()
             health_status["checks"]["vector_database"] = "healthy"
         except Exception as e:
             logger.warning(f"Vector database health check failed: {e}")
