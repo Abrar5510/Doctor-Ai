@@ -7,10 +7,8 @@ encountered in human disease. Essential for rare disease detection.
 Dataset size: ~50MB (safe for GitHub)
 """
 
-import os
 import sys
 import urllib.request
-import hashlib
 from pathlib import Path
 from typing import Optional
 
@@ -82,7 +80,7 @@ def download_file(url: str, output_path: Path, description: str = "") -> bool:
             print(f"   ✅ Downloaded successfully ({file_size:.2f} MB)")
             return True
         else:
-            print(f"   ❌ Download failed or file is empty")
+            print("   ❌ Download failed or file is empty")
             return False
 
     except Exception as e:
@@ -166,10 +164,10 @@ def download_hpo(output_dir: Optional[str] = None, include_optional: bool = Fals
         # Verify the file if download succeeded
         if success:
             if verify_hpo_file(output_path):
-                print(f"   ✅ File validated successfully")
+                print("   ✅ File validated successfully")
                 results[filename] = "success"
             else:
-                print(f"   ⚠️ File downloaded but validation failed")
+                print("   ⚠️ File downloaded but validation failed")
                 results[filename] = "validation_failed"
         else:
             results[filename] = "failed"

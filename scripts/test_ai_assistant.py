@@ -8,7 +8,6 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 
 import httpx
 import asyncio
-from pprint import pprint
 
 API_BASE_URL = "http://localhost:8000/api/v1"
 
@@ -70,12 +69,12 @@ async def test_enhanced_analysis():
 
             # Display diagnostic result
             diagnostic = result["diagnostic_result"]
-            print(f"\n📊 DIAGNOSTIC RESULT")
+            print("\n📊 DIAGNOSTIC RESULT")
             print(f"   Confidence: {diagnostic['overall_confidence']:.1%}")
             print(f"   Review Tier: {diagnostic['review_tier']}")
 
             if diagnostic['differential_diagnoses']:
-                print(f"\n🎯 TOP DIAGNOSIS")
+                print("\n🎯 TOP DIAGNOSIS")
                 top = diagnostic['differential_diagnoses'][0]
                 print(f"   {top['condition_name']}")
                 print(f"   Confidence: {top['confidence_score']:.1%}")
@@ -86,7 +85,7 @@ async def test_enhanced_analysis():
                 enhancements = result["ai_enhancements"]
 
                 if "detailed_explanation" in enhancements:
-                    print(f"\n🗣️  AI EXPLANATION")
+                    print("\n🗣️  AI EXPLANATION")
                     print("   " + "-"*76)
                     explanation = enhancements["detailed_explanation"]
                     # Word wrap
@@ -105,7 +104,7 @@ async def test_enhanced_analysis():
                     print("   " + "-"*76)
 
                 if "follow_up_questions" in enhancements:
-                    print(f"\n❓ FOLLOW-UP QUESTIONS TO ASK PATIENT")
+                    print("\n❓ FOLLOW-UP QUESTIONS TO ASK PATIENT")
                     print("   " + "-"*76)
                     for i, question in enumerate(enhancements["follow_up_questions"], 1):
                         print(f"   {i}. {question}")
@@ -140,7 +139,7 @@ async def test_simple_explanation():
             result = response.json()
             print(f"\n📚 MEDICAL TERM: {result['condition']}")
             print(f"   Reading Level: {result['reading_level']}")
-            print(f"\n   PATIENT-FRIENDLY EXPLANATION:")
+            print("\n   PATIENT-FRIENDLY EXPLANATION:")
             print("   " + "-"*76)
             explanation = result["simple_explanation"]
             for line in explanation.split('\n'):
@@ -182,7 +181,7 @@ async def test_treatment_recommendations():
             result = response.json()
             print(f"\n🏥 DIAGNOSIS: {result['diagnosis']}")
             print(f"   Confidence: {result['confidence']:.1%}")
-            print(f"\n   RECOMMENDATIONS:")
+            print("\n   RECOMMENDATIONS:")
             print("   " + "-"*76)
 
             recommendations = result["recommendations"]
@@ -209,7 +208,7 @@ async def test_stats():
             stats = response.json()
             print(f"\n   Status: {stats['status']}")
             print(f"   AI Assistant: {stats.get('ai_assistant', 'unknown')}")
-            print(f"\n   Enabled Features:")
+            print("\n   Enabled Features:")
             for feature, enabled in stats.get('features', {}).items():
                 status = "✅" if enabled else "❌"
                 print(f"   {status} {feature.replace('_', ' ').title()}")

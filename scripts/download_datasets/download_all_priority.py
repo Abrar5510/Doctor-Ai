@@ -240,7 +240,7 @@ Examples:
     # Print header unless quiet mode
     if not args.quiet:
         print_header()
-        print(f"\n⏳ Starting downloads...\n")
+        print("\n⏳ Starting downloads...\n")
 
     # Download datasets
     results = download_all_datasets(

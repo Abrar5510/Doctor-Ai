@@ -5,10 +5,8 @@ This module provides functionality to interact with Qdrant vector database
 as the primary data store, replacing PostgreSQL.
 """
 
-import os
 import csv
 import json
-from datetime import datetime
 from typing import Dict, List, Optional, Any
 from pathlib import Path
 
@@ -18,9 +16,6 @@ from qdrant_client.models import (
     VectorParams,
     PointStruct,
     Filter,
-    FieldCondition,
-    MatchValue,
-    Range,
 )
 from transformers import AutoTokenizer, AutoModel
 import torch

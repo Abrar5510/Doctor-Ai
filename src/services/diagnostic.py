@@ -5,19 +5,15 @@ Diagnostic reasoning service - core AI diagnostic engine
 from typing import List, Dict, Any, Optional, Tuple
 import time
 from uuid import uuid4
-from datetime import datetime
 import numpy as np
 from loguru import logger
 
 from ..models.schemas import (
     PatientCase,
-    SymptomInput,
-    Symptom,
     MedicalCondition,
     DiagnosticResult,
     DifferentialDiagnosis,
     ReviewTier,
-    UrgencyLevel,
     Severity,
 )
 from ..config import get_settings

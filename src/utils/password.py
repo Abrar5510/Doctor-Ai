@@ -5,7 +5,6 @@ This module provides robust password validation with configurable requirements
 to prevent weak passwords and enforce security best practices.
 """
 
-import re
 from typing import List, Tuple
 from passlib.context import CryptContext
 

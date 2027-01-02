@@ -5,11 +5,10 @@ Provides endpoints for storing, retrieving, and managing diagnostic case history
 """
 
 from fastapi import APIRouter, HTTPException, Depends, status, Query
-from typing import List, Optional
+from typing import Optional
 from sqlalchemy.orm import Session
 from loguru import logger
 import json
-from datetime import datetime
 
 from ..models.database import User, PatientCaseRecord, DiagnosisRecord
 from ..models.schemas import PatientCase, DiagnosticResult

@@ -434,7 +434,7 @@ def seed_database():
 
     # Verify
     stats = vector_store.get_collection_stats()
-    logger.info(f"Database seeding complete!")
+    logger.info("Database seeding complete!")
     logger.info(f"Total conditions in database: {stats.get('total_conditions', 0)}")
 
     # Cleanup

@@ -4,7 +4,7 @@ PDF export utilities for generating diagnostic reports.
 Provides functionality to export diagnostic results as professional PDF reports.
 """
 
-from typing import List, Optional
+from typing import Optional
 from datetime import datetime
 from io import BytesIO
 

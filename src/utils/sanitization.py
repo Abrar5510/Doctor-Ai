@@ -6,7 +6,7 @@ and other input-based vulnerabilities.
 """
 
 import re
-from typing import List, Optional
+from typing import Optional
 from fastapi import HTTPException, status
 
 

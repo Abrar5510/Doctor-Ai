@@ -10,7 +10,7 @@ import asyncio
 from typing import Callable, Optional, Any, TypeVar, List
 from functools import wraps
 from enum import Enum
-from datetime import datetime, timedelta
+from datetime import datetime
 
 from loguru import logger
 

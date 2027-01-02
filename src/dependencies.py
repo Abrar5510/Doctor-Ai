@@ -6,14 +6,12 @@ Replaces the previous global singleton pattern with proper dependency injection.
 """
 
 from typing import Generator, Optional
-from functools import lru_cache
-from contextlib import contextmanager
 
 from .services.diagnostic import DiagnosticService
 from .services.ai_assistant import AIReasoningAssistant
 from .utils.audit import AuditLogger
 from .config import get_settings
-from .database import get_db, SessionLocal
+from .database import SessionLocal
 from fastapi import HTTPException
 from sqlalchemy.orm import Session
 from loguru import logger

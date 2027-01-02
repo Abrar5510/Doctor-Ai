@@ -17,7 +17,6 @@ from loguru import logger
 
 from src.database import SessionLocal
 from src.models.database import MedicalCondition
-from src.models.schemas import UrgencyLevel
 
 
 # Sample medical conditions for demonstration

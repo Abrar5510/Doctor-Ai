@@ -15,9 +15,8 @@ Filters applied:
 import sys
 import csv
 import json
-import re
 from pathlib import Path
-from typing import Dict, List, Set, Optional
+from typing import Dict, List
 from collections import defaultdict
 
 # Add project root to path
@@ -183,7 +182,7 @@ class ICD10Filter:
         Returns:
             List of filtered code dictionaries
         """
-        print(f"\n🔍 Filtering ICD-10 codes...")
+        print("\n🔍 Filtering ICD-10 codes...")
 
         filtered = []
 
@@ -217,7 +216,7 @@ class ICD10Filter:
         Returns:
             List of category summaries
         """
-        print(f"\n📊 Creating disease categories...")
+        print("\n📊 Creating disease categories...")
 
         categories = []
 
@@ -251,7 +250,7 @@ class ICD10Filter:
         Returns:
             List of records for embedding generation
         """
-        print(f"\n🧬 Creating embeddings format...")
+        print("\n🧬 Creating embeddings format...")
 
         embeddings_data = []
 
@@ -308,7 +307,7 @@ class ICD10Filter:
             categories: Disease categories
             embeddings_data: Embeddings-ready dataset
         """
-        print(f"\n💾 Saving filtered data...")
+        print("\n💾 Saving filtered data...")
 
         # Save filtered codes CSV
         if filtered_codes:
@@ -380,7 +379,7 @@ class ICD10Filter:
                 self.parse_icd10_txt(txt_files[0])
             else:
                 print(f"❌ Error: No ICD-10 files found in {self.input_dir}")
-                print(f"   Run download script first: python scripts/download_datasets/download_icd10.py")
+                print("   Run download script first: python scripts/download_datasets/download_icd10.py")
                 return False
 
             # Filter codes
@@ -398,12 +397,12 @@ class ICD10Filter:
             print("\n" + "=" * 70)
             print("✅ ICD-10 Filtering Complete!")
             print("=" * 70)
-            print(f"\n📊 Summary:")
+            print("\n📊 Summary:")
             print(f"   • Input codes: {len(self.codes)}")
             print(f"   • Filtered codes: {len(filtered_codes)}")
             print(f"   • Disease categories: {len(categories)}")
             print(f"   • Reduction: {(1 - len(filtered_codes)/len(self.codes))*100:.1f}%")
-            print(f"\n📁 Output files:")
+            print("\n📁 Output files:")
             print(f"   • {self.output_dir}/icd10_codes_filtered.csv")
             print(f"   • {self.output_dir}/icd10_categories.csv")
             print(f"   • {self.output_dir}/icd10_embeddings_data.json")

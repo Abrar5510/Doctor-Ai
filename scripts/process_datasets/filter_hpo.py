@@ -16,7 +16,7 @@ import sys
 import csv
 import json
 from pathlib import Path
-from typing import Dict, List, Set, Optional
+from typing import Dict, List, Set
 from collections import defaultdict
 import re
 
@@ -218,7 +218,7 @@ class HPOFilter:
         Returns:
             List of disease-symptom records
         """
-        print(f"\n📊 Creating disease-symptom dataset...")
+        print("\n📊 Creating disease-symptom dataset...")
 
         dataset = []
 
@@ -273,7 +273,7 @@ class HPOFilter:
         Returns:
             List of records for embedding generation
         """
-        print(f"\n🧬 Creating embeddings format...")
+        print("\n🧬 Creating embeddings format...")
 
         embeddings_data = []
 
@@ -321,7 +321,7 @@ class HPOFilter:
             disease_symptom_data: Disease-symptom dataset
             embeddings_data: Embeddings-ready dataset
         """
-        print(f"\n💾 Saving filtered data...")
+        print("\n💾 Saving filtered data...")
 
         # Save disease-symptom CSV
         csv_path = self.output_dir / "hpo_disease_symptoms_filtered.csv"
@@ -381,7 +381,7 @@ class HPOFilter:
             hpoa_file = self.input_dir / "phenotype.hpoa"
             if not hpoa_file.exists():
                 print(f"❌ Error: {hpoa_file} not found")
-                print(f"   Run download script first: python scripts/download_datasets/download_hpo.py")
+                print("   Run download script first: python scripts/download_datasets/download_hpo.py")
                 return False
 
             # Parse HPOA file
@@ -400,11 +400,11 @@ class HPOFilter:
             print("\n" + "=" * 70)
             print("✅ HPO Filtering Complete!")
             print("=" * 70)
-            print(f"\n📊 Summary:")
+            print("\n📊 Summary:")
             print(f"   • Input diseases: {len(self.diseases)}")
             print(f"   • Filtered diseases: {len(disease_symptom_data)}")
             print(f"   • Reduction: {(1 - len(disease_symptom_data)/len(self.diseases))*100:.1f}%")
-            print(f"\n📁 Output files:")
+            print("\n📁 Output files:")
             print(f"   • {self.output_dir}/hpo_disease_symptoms_filtered.csv")
             print(f"   • {self.output_dir}/hpo_embeddings_data.json")
             print(f"   • {self.output_dir}/hpo_filter_stats.json")

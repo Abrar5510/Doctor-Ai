@@ -6,7 +6,6 @@ and metrics collection for monitoring system health and performance.
 """
 
 import time
-import json
 from typing import Optional, Dict, Any, Callable
 from functools import wraps
 from datetime import datetime

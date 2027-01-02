@@ -73,7 +73,7 @@ class QdrantIndexer:
 
         if not self.input_file.exists():
             print(f"   ❌ File not found: {self.input_file}")
-            print(f"   Run merge script first: python scripts/process_datasets/merge_all_datasets.py")
+            print("   Run merge script first: python scripts/process_datasets/merge_all_datasets.py")
             return []
 
         with open(self.input_file, 'r', encoding='utf-8') as f:
@@ -224,12 +224,12 @@ class QdrantIndexer:
                     print("\n" + "=" * 70)
                     print("✅ Qdrant Indexing Complete!")
                     print("=" * 70)
-                    print(f"\n📊 Summary:")
+                    print("\n📊 Summary:")
                     print(f"   • Total diseases indexed: {len(diseases_with_embeddings)}")
                     print(f"   • Collection: {self.collection_name}")
-                    print(f"\n🔍 Next steps:")
-                    print(f"   • Test the API: python scripts/test_api.py")
-                    print(f"   • Query diseases: Use the /api/v1/analyze endpoint")
+                    print("\n🔍 Next steps:")
+                    print("   • Test the API: python scripts/test_api.py")
+                    print("   • Query diseases: Use the /api/v1/analyze endpoint")
 
                 return success
             else:

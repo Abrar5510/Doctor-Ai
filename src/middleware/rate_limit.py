@@ -5,10 +5,10 @@ This module provides rate limiting capabilities to prevent API abuse
 and DoS attacks.
 """
 
-from fastapi import Request, HTTPException, status
+from fastapi import Request, status
 from fastapi.responses import JSONResponse
 from starlette.middleware.base import BaseHTTPMiddleware
-from typing import Dict, Tuple
+from typing import Dict
 from datetime import datetime, timedelta
 import asyncio
 from collections import defaultdict

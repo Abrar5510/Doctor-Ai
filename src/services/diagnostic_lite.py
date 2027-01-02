@@ -5,7 +5,7 @@ This version uses keyword matching instead of ML embeddings.
 Designed for medical professionals who use proper terminology.
 """
 
-from typing import List, Dict, Any, Tuple
+from typing import List, Dict, Tuple
 import time
 from uuid import uuid4
 from sqlalchemy.orm import Session
@@ -17,7 +17,6 @@ from ..models.schemas import (
     DiagnosticResult,
     DifferentialDiagnosis,
     ReviewTier,
-    UrgencyLevel,
     Severity,
 )
 from ..config import get_settings

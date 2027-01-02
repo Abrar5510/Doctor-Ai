@@ -7,11 +7,9 @@ Essential for diagnostic coding and disease categorization.
 Dataset size: ~50MB (safe for GitHub)
 """
 
-import os
 import sys
 import urllib.request
 import zipfile
-import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Optional, List, Dict
 import csv
@@ -74,7 +72,7 @@ def download_file(url: str, output_path: Path, description: str = "") -> bool:
             print(f"   ✅ Downloaded successfully ({file_size:.2f} MB)")
             return True
         else:
-            print(f"   ❌ Download failed or file is empty")
+            print("   ❌ Download failed or file is empty")
             return False
 
     except Exception as e:
@@ -157,7 +155,7 @@ def create_csv_export(codes: List[Dict[str, str]], output_path: Path) -> bool:
         True if successful, False otherwise
     """
     try:
-        print(f"\n💾 Creating CSV export...")
+        print("\n💾 Creating CSV export...")
 
         with open(output_path, 'w', newline='', encoding='utf-8') as f:
             if codes:

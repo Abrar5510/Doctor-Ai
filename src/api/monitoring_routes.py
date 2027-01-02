@@ -5,7 +5,6 @@ Provides comprehensive system health, performance metrics, and diagnostics.
 """
 
 from fastapi import APIRouter, HTTPException, Depends, status
-from typing import Dict, Any
 from loguru import logger
 from datetime import datetime
 
@@ -284,7 +283,7 @@ async def clear_cache(
 
         return {
             "status": "success",
-            "message": f"Cache cleared successfully",
+            "message": "Cache cleared successfully",
             "deleted_keys": deleted,
             "pattern": pattern,
         }

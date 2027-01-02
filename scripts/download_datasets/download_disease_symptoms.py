@@ -9,13 +9,10 @@ Includes:
 Dataset size: ~5MB (safe for GitHub)
 """
 
-import os
 import sys
 import urllib.request
-import json
-import zipfile
 from pathlib import Path
-from typing import Optional, List, Dict
+from typing import Optional
 import csv
 
 # Add parent directory to path for imports
@@ -78,7 +75,7 @@ def download_file(url: str, output_path: Path, description: str = "") -> bool:
                 print(f"   ✅ Downloaded successfully ({file_size:.2f} KB)")
             return True
         else:
-            print(f"   ❌ Download failed or file is empty")
+            print("   ❌ Download failed or file is empty")
             return False
 
     except Exception as e:
@@ -119,14 +116,14 @@ def download_kaggle_dataset(dataset_name: str, output_dir: Path) -> bool:
         return True
 
     except ImportError:
-        print(f"   ⚠️ Kaggle API not installed")
-        print(f"   Install with: pip install kaggle")
-        print(f"   Then setup credentials: https://github.com/Kaggle/kaggle-api#api-credentials")
+        print("   ⚠️ Kaggle API not installed")
+        print("   Install with: pip install kaggle")
+        print("   Then setup credentials: https://github.com/Kaggle/kaggle-api#api-credentials")
         return False
     except Exception as e:
         print(f"   ❌ Error downloading from Kaggle: {e}")
-        print(f"   Note: Ensure you have valid Kaggle API credentials")
-        print(f"   Setup: https://github.com/Kaggle/kaggle-api#api-credentials")
+        print("   Note: Ensure you have valid Kaggle API credentials")
+        print("   Setup: https://github.com/Kaggle/kaggle-api#api-credentials")
         return False
 
 
@@ -141,7 +138,7 @@ def create_sample_dataset(output_path: Path) -> bool:
         True if successful, False otherwise
     """
     try:
-        print(f"\n📝 Creating sample disease-symptom dataset...")
+        print("\n📝 Creating sample disease-symptom dataset...")
 
         sample_data = [
             {

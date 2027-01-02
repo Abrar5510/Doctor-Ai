@@ -3,7 +3,7 @@ Configuration management for the Medical Symptom Constellation Mapper
 """
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
-from pydantic import Field, field_validator, model_validator
+from pydantic import Field
 from functools import lru_cache
 from typing import Optional
 import os

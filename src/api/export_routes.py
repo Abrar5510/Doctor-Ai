@@ -7,7 +7,6 @@ Provides endpoints for exporting reports in various formats (PDF, JSON, CSV).
 from fastapi import APIRouter, HTTPException, Depends, status
 from fastapi.encoders import jsonable_encoder
 from fastapi.responses import JSONResponse, StreamingResponse
-from typing import Optional
 from loguru import logger
 
 from ..models.database import User

@@ -9,7 +9,6 @@ vector similarity searches.
 import json
 import hashlib
 from typing import Optional, List, Any, Dict
-from datetime import timedelta
 import redis
 from loguru import logger
 

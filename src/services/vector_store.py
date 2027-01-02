@@ -12,14 +12,12 @@ from qdrant_client.models import (
     FieldCondition,
     MatchValue,
     Range,
-    SearchParams,
 )
 from loguru import logger
 import numpy as np
-from uuid import uuid4
 
 from ..config import get_settings
-from ..models.schemas import MedicalCondition, UrgencyLevel
+from ..models.schemas import MedicalCondition
 
 
 class VectorStoreService:

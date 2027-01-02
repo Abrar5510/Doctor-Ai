@@ -13,7 +13,7 @@ import sys
 import csv
 import json
 from pathlib import Path
-from typing import Dict, List, Set
+from typing import Dict, List
 from collections import defaultdict
 
 # Add project root to path
@@ -42,14 +42,14 @@ class DatasetMerger:
 
     def load_hpo_data(self) -> None:
         """Load filtered HPO data."""
-        print(f"\n📖 Loading HPO data...")
+        print("\n📖 Loading HPO data...")
 
         hpo_dir = self.processed_dir / "hpo"
         embeddings_file = hpo_dir / "hpo_embeddings_data.json"
 
         if not embeddings_file.exists():
             print(f"   ⚠️ HPO embeddings file not found: {embeddings_file}")
-            print(f"   Run: python scripts/process_datasets/filter_hpo.py")
+            print("   Run: python scripts/process_datasets/filter_hpo.py")
             return
 
         with open(embeddings_file, 'r', encoding='utf-8') as f:
@@ -72,14 +72,14 @@ class DatasetMerger:
 
     def load_icd10_data(self) -> None:
         """Load filtered ICD-10 data."""
-        print(f"\n📖 Loading ICD-10 data...")
+        print("\n📖 Loading ICD-10 data...")
 
         icd10_dir = self.processed_dir / "icd10"
         embeddings_file = icd10_dir / "icd10_embeddings_data.json"
 
         if not embeddings_file.exists():
             print(f"   ⚠️ ICD-10 embeddings file not found: {embeddings_file}")
-            print(f"   Run: python scripts/process_datasets/filter_icd10.py")
+            print("   Run: python scripts/process_datasets/filter_icd10.py")
             return
 
         with open(embeddings_file, 'r', encoding='utf-8') as f:
@@ -122,7 +122,7 @@ class DatasetMerger:
 
     def load_sample_data(self) -> None:
         """Load sample disease-symptom data."""
-        print(f"\n📖 Loading sample disease-symptom data...")
+        print("\n📖 Loading sample disease-symptom data...")
 
         samples_dir = self.processed_dir.parent / "samples"
         sample_file = samples_dir / "disease_symptom_sample.csv"
@@ -197,7 +197,7 @@ class DatasetMerger:
         Returns:
             List of disease records for embeddings
         """
-        print(f"\n🔗 Creating unified dataset...")
+        print("\n🔗 Creating unified dataset...")
 
         unified = []
 
@@ -240,7 +240,7 @@ class DatasetMerger:
         Args:
             unified_data: Unified disease dataset
         """
-        print(f"\n💾 Saving merged data...")
+        print("\n💾 Saving merged data...")
 
         # Save JSON for embeddings
         json_path = self.output_dir / "unified_diseases.json"
@@ -334,15 +334,15 @@ class DatasetMerger:
             print("\n" + "=" * 70)
             print("✅ Dataset Merging Complete!")
             print("=" * 70)
-            print(f"\n📊 Summary:")
+            print("\n📊 Summary:")
             print(f"   • Total diseases: {len(unified_data)}")
             print(f"   • Unique disease names: {len(self.disease_names_map)}")
-            print(f"\n📁 Output files:")
+            print("\n📁 Output files:")
             print(f"   • {self.output_dir}/unified_diseases.json")
             print(f"   • {self.output_dir}/unified_diseases.csv")
             print(f"   • {self.output_dir}/merge_stats.json")
-            print(f"\n🔍 Next step:")
-            print(f"   Index in Qdrant: python scripts/process_datasets/index_in_qdrant.py")
+            print("\n🔍 Next step:")
+            print("   Index in Qdrant: python scripts/process_datasets/index_in_qdrant.py")
 
             return True
 

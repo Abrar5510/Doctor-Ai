@@ -3,19 +3,15 @@ Tests for data models
 """
 
 import pytest
-from datetime import datetime, date
 from src.models.schemas import (
     SymptomInput,
-    Symptom,
     MedicalCondition,
     PatientCase,
-    DiagnosticResult,
     DifferentialDiagnosis,
     Severity,
     Frequency,
     Sex,
     UrgencyLevel,
-    ReviewTier,
 )
 
 

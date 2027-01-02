@@ -7,7 +7,6 @@ Uses simple keyword matching suitable for proper medical terminology.
 
 from typing import List, Dict, Tuple, Optional
 from sqlalchemy.orm import Session
-from loguru import logger
 import json
 
 from ..models.database import MedicalCondition as DBMedicalCondition
