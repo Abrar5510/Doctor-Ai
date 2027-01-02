@@ -170,11 +170,8 @@ These are referenced in `MEDICAL_DATASETS.md` with download instructions but are
 After downloading, verify the datasets:
 
 ```bash
-# Verify all datasets
-python scripts/download_datasets/verify_datasets.py
-
-# Verify specific dataset
-python scripts/download_datasets/verify_datasets.py --dataset hpo
+# There is no checking script yet, so look at the sizes
+ls -lh datasets/ontologies/hpo/ datasets/ontologies/icd10/ datasets/samples/
 ```
 
 ## Next Steps
